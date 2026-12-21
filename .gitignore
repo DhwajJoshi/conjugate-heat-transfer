@@ -1,0 +1,19 @@
+# Never publish
+[Rr]esearch/
+# Workbench / Fluent working files
+*_files/
+*.wbpj
+*.wbjn
+*.trn
+*.log
+*.bat
+*.lock
+*.backup
+FluentReportServer/
+# LaTeX and Python
+*.aux
+*.fls
+*.fdb_latexmk
+*.toc
+*.out
+__pycache__/

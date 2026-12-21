@@ -1,0 +1,32 @@
+\chapter{The problem}\label{ch:intro}
+\section{Why cool a wall from behind?}
+Combustion gas in a liquid rocket engine is far hotter than the melting point of any practical liner. In a \emph{regeneratively cooled} chamber, one of the propellants flows through passages behind the liner, takes up the heat, and is then burned. The designer has to keep the wall cool enough to survive without spending too much pump power on pushing coolant through small passages.
+
+\section{The model}
+The wall section is reduced to the two-dimensional slice in \cref{fig:domain}. Heat enters the bottom of the copper, crosses it by conduction, passes into the coolant and leaves with the stream.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=.82mm,y=7mm,font=\small,>={Stealth[length=2mm]}]
+\fill[water!11](0,0)rectangle(150,2);\fill[kero!22](0,-2)rectangle(150,0);
+\draw[ink,thick](0,0)--(150,0);\draw[muted](0,-2)rectangle(150,2);
+\foreach \y in {.4,1,1.6}\draw[->,water,thick](-14,\y)--(-1,\y);
+\foreach \y in {.4,1,1.6}\draw[->,water,thick](151,\y)--(164,\y);
+\foreach \x in {5,20,...,145}\draw[->,kero,thick](\x,-3)--(\x,-2.1);
+\node at(75,1){Coolant, $H=$ 2.0, 1.5 or \SI{1.0}{\milli\metre}};\node at(75,-1){Copper, $t_w=\SI{2.0}{\milli\metre}$};
+\node[above]at(75,2){Adiabatic wall};\node[below]at(75,-3){Uniform heat flux $\qw=\SI{3}{\mega\watt\per\square\metre}$};
+\node[above,align=center]at(-9,1.95){$U$, \SI{300}{\kelvin}};\node[above]at(159,1.95){$p=0$};
+\draw[<->,muted](0,-4.35)--(150,-4.35)node[midway,fill=white,text=black]{$L=\SI{150}{\milli\metre}$};
+\node[ink,anchor=west,font=\footnotesize]at(2,.0)[yshift=5pt]{coupled interface};
+\end{tikzpicture}
+\caption{Computational domain (height exaggerated). The interface temperature and heat flux are results of the calculation, not inputs.}\label{fig:domain}
+\end{figure}
+
+\section{Questions this report answers}
+\begin{enumerate}
+\item Is the model numerically sound, and does it agree with independent evidence? (\cref{ch:verify,ch:valid})
+\item What do velocity, passage height and coolant choice each buy, and at what pumping cost? (\cref{ch:param})
+\item Do ribs on the cooled surface improve the trade, and does their shape matter? (\cref{ch:ribs})
+\end{enumerate}
+\begin{idea}[How to read this report]
+\Cref{ch:theory} teaches the theory needed to understand each solver setting, and \cref{ch:setup} is a procedure you can follow in Workbench. A reader who wants only the results can go straight to \cref{ch:verify}. Blue notes explain an idea and orange notes describe a check worth making.
+\end{idea}

@@ -1,0 +1,11 @@
+case,coolant,height_mm,velocity_m_s,cells,T_wall_K,T_out_K,dp_Pa,solution_file,note
+1,water,2.0,10,28500,394.5846,305.3899,44287.72,no,coarser mesh than the other cases
+2,water,2.0,15,78111,367.0702,303.5933,94546.79,yes,
+3,kerosene,2.0,10,78111,759.5470,313.8020,51027.90,no,not a physically valid operating point (report section 5.2)
+4,kerosene,2.0,15,78111,628.2710,309.2013,100913.50,yes,
+5,water,1.5,10,79588,386.5970,307.1865,66754.52,yes,
+6,water,1.5,15,79588,365.6678,304.7910,134622.20,no,
+7,kerosene,1.5,15,79588,618.4025,312.2684,144902.10,yes,
+8,water,1.0,10,81370,384.3098,310.7798,110882.20,yes,
+9,water,1.0,15,81370,364.0154,307.1865,222761.00,no,
+10,kerosene,1.0,15,81370,604.6948,318.4026,244101.80,yes,

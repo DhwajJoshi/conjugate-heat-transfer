@@ -1,0 +1,49 @@
+\chapter{Do ribs help?}\label{ch:ribs}
+\section{Idea and model}
+The film is the main resistance, so breaking it up is an obvious way to cool the wall better. Small ribs on the cooled surface do this at the cost of extra drag. Kerosene is used because its film resistance is the largest.
+
+Far from the inlet the flow repeats from one rib to the next, so one pitch with periodic ends is enough. All three shapes share the same height, base width and pitch.
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=17mm,y=17mm,font=\small,>={Stealth[length=1.8mm]}]
+\foreach \s/\n/\p in {0/Square/{(.8,0)--(.8,.2)--(1.2,.2)--(1.2,0)},2.9/Triangular/{(.8,0)--(1,.2)--(1.2,0)},5.8/Pentagonal/{(.8,0)--(.8,.1)--(1,.2)--(1.2,.1)--(1.2,0)}}{
+\begin{scope}[shift={(\s,0)}]\fill[water!11](0,0)rectangle(2,.85);\fill[kero!25](0,-.35)rectangle(2,0);\fill[kero!25]\p--cycle;\draw[ink,thick,line join=round](0,0)--\p--(2,0);\draw[dashed,muted](0,-.35)--(0,.85)(2,-.35)--(2,.85);\node[above,font=\small\sffamily\bfseries]at(1,.87){\n};\end{scope}}
+\draw[<->](0,-.5)--(2,-.5)node[midway,below]{$p=\SI{2.0}{\milli\metre}$};\draw[<->](.62,0)--(.62,.2);\node[left]at(.62,.13){$e$};
+\node[anchor=west,align=left]at(2.9,-.68){$e=\SI{0.2}{\milli\metre}$, base \SI{0.4}{\milli\metre}, $e/H=0.1$, $p/e=10$};
+\end{tikzpicture}
+\caption{One periodic pitch of each rib. Dashed lines are periodic boundaries. The full passage is \SI{2}{\milli\metre} high.}\label{fig:ribgeo}\end{figure}
+The mass flow is \SI{23.4}{\kilogram\per\second} per metre of width, equal to \SI{15}{\metre\per\second} through the open passage, and the periodic bulk temperature is \SI{300}{\kelvin}. Heat flux, materials and turbulence model are unchanged. The solver uses the \ui{Coupled} scheme with pseudo-time stepping, and all residuals fall below \num{1e-6}.
+\begin{table}[H]\centering\small\caption{Rib meshes and heat-path check. The heat entering each pitch is $\qw p=\SI{6000}{\watt\per\metre}$. Mean $y^+$ is for the ribbed wall.}\label{tab:ribmesh}
+\begin{tabular}{@{}lccccc@{}}\toprule Rib & Cells & Mean $y^+$ & Min.\ orth.\ quality & Interface heat (W/m) & Wetted area ratio\\\midrule
+Square & \num{24104} & 0.16 & 0.55 & 6000.0 & 1.20\\Triangular & \num{14472} & 0.22 & 0.23 & 6004.9 & 1.08\\Pentagonal & \num{36064} & 0.11 & 0.23 & 6000.0 & 1.12\\\bottomrule\end{tabular}\end{table}
+\begin{idea}[Checking the triangular case]
+The Fluent report for the triangular rib lists its interface as a fixed heat flux instead of \ui{Coupled}. The saved solution settles the question. Temperature is identical on both sides of the interface and \SI{6005}{\watt\per\metre} crosses it, within \SI{0.1}{\percent} of the heat supplied. The two sides are thermally coupled, so the case can be compared with the others.
+\end{idea}
+
+\section{Choosing a fair reference}
+Comparing a periodic rib with the average of the \SI{150}{\milli\metre} channel would mix developed flow with entrance flow. The reference is instead the developed part of smooth Case 4 ($x=100$ to \SI{140}{\milli\metre}), which has the same coolant, height and speed. There, the wall is \SI{321.6}{\kelvin} above the local bulk temperature and the pressure gradient is \SI{0.631}{\mega\pascal\per\metre}.
+
+The film coefficient is based on the flat projected area:
+\begin{equation}\hbarx=\frac{\qw}{(\Tw-T_b)-\qw t_w/k_s},\qquad E_h=\frac{\hbarx}{\hbarx_0},\qquad E_f=\frac{|dp/dx|}{|dp/dx|_0},\qquad \eta=\frac{E_h}{E_f^{1/3}}.\end{equation}
+Mass flow and passage height are fixed, so the ratio of pressure gradients is also the ratio of pumping powers. \Cref{eq:eta} then applies directly.
+
+\section{Results}
+\begin{table}[H]\centering\small\caption{Rib performance relative to the developed smooth channel.}\label{tab:ribs}
+\begin{tabular}{@{}lccccccc@{}}\toprule Surface & $\Tw$ (K) & Peak $T_w$ (K) & $\Tw-T_b$ (K) & $|dp/dx|$ (MPa/m) & $E_h$ & $E_f$ & $\eta$\\\midrule
+Smooth & -- & -- & 321.6 & 0.631 & 1.00 & 1.00 & 1.00\\
+Square & 507.24 & 507.25 & 207.2 & 1.569 & 1.60 & 2.49 & \textbf{1.18}\\
+Triangular & 510.26 & 511.25 & 210.3 & 1.945 & 1.57 & 3.08 & \textbf{1.08}\\
+Pentagonal & 503.23 & 503.42 & 203.2 & 1.694 & 1.63 & 2.68 & \textbf{1.17}\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.93\linewidth]{rib_performance}
+\caption{Cooling gain, friction penalty and the trade between them.}\label{fig:ribperf}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=.98\linewidth]{rib_fields}
+\caption{Flow and temperature around the ribs, on common colour scales. Flow is from left to right. Top: speed with streamlines. Middle: turbulent kinetic energy. Bottom: temperature in the copper and the adjacent coolant.}\label{fig:ribfields}\end{figure}
+\textbf{Ribs give a net benefit.} They lower the wall-to-coolant temperature difference by 35 to \SI{37}{\percent}. After allowing for pumping power, the film still transfers 8 to \SI{18}{\percent} more heat per kelvin than a smooth wall at equal power.
+
+\textbf{Square and pentagonal ribs are equivalent.} The pentagonal wall is \SI{4}{\kelvin} cooler and the square rib has \SI{7}{\percent} less friction. Their values of $\eta$ differ by \SI{0.4}{\percent}, which is far too small to separate on meshes that have not been refined.
+
+\textbf{The triangular rib is worst.} It creates the strongest shear layer (\cref{fig:ribfields}, middle row) and \SI{24}{\percent} more friction than the square rib, for slightly less cooling.
+
+\section{What the flow is doing}
+Each rib throws the flow off the wall and a recirculation bubble forms behind it (\cref{fig:ribfields}, top row). In all three solutions the flow next to the floor runs backwards along almost the whole gap, so it never reattaches before the next rib. The coolant trapped behind the rib is the hottest in the passage. Cooling improves because turbulence from the rib crest mixes the film, and in part because the ribs add wetted area.
+
+This feature needs caution. Experiments with ribs at $p/e\approx10$ usually show reattachment between ribs, and that is one reason the spacing is popular. SST $k$--$\omega$ is known to predict long separation bubbles. If the real flow does reattach, the true heat transfer could be higher than calculated here. The ranking of rib shapes should therefore be tested with a second turbulence model before it is used in a design.

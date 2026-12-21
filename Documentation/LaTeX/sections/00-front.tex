@@ -1,0 +1,37 @@
+\begin{titlepage}
+\newgeometry{left=28mm,right=28mm,top=34mm,bottom=28mm}\sffamily
+{\color{muted}\small Technical report\hfill BMEE402L Heat and Mass Transfer\par}
+\vspace{5pt}{\color{ink}\hrule height 1.2pt}\vspace{38mm}
+{\color{ink}\fontsize{27}{33}\selectfont\bfseries Conjugate Heat Transfer in a\\Regeneratively Cooled Channel\par}
+\vspace{9mm}
+{\large\color{muted}A verified and validated ANSYS Fluent study of velocity, passage\\height, coolant and surface ribs at \SI{3}{\mega\watt\per\square\metre}\par}
+\vspace{30mm}
+{\large\bfseries Dhwaj Joshi\par}\vspace{3pt}
+{\color{muted}School of Mechanical Engineering\\Vellore Institute of Technology, Vellore\par}
+\vfill
+{\color{rulec}\hrule height .6pt}\vspace{8pt}
+{\small\color{muted}\begin{tabular}{@{}l@{\hspace{10mm}}l@{}}Solver & ANSYS Fluent 26.1, 2-D steady RANS, SST $k$--$\omega$\\Scope & 10 smooth-channel cases, 3-level grid study, 3 periodic rib shapes\\Issued & December 2026, version 3.0\end{tabular}\par}
+\restoregeometry
+\end{titlepage}
+\pagenumbering{roman}\setcounter{page}{2}
+\chapter*{Summary}\markboth{Summary}{}\addcontentsline{toc}{chapter}{Summary}
+A rocket engine survives its own exhaust because propellant is pumped through narrow passages in the chamber wall before it is burned. This report models a planar slice of that wall: a \SI{2}{\milli\metre} copper liner heated at \SI{3}{\mega\watt\per\square\metre}, cooled by water or kerosene flowing through a passage \SI{150}{\milli\metre} long. Conduction in the copper and convection in the coolant are solved together. Ten smooth-channel cases cover two velocities, three passage heights and two coolants. Three further cases add square, triangular and pentagonal ribs.
+
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\sffamily\bfseries\color{ink}}p{31mm}L@{}}\toprule
+Heat transfer & All ten cases agree with the Gnielinski correlation within \SI{7}{\percent} in Nusselt number. The simulations exceed the older Dittus--Boelter correlation by up to \SI{21}{\percent} for water.\\
+Friction & Developed friction factors lie within about \SI{5}{\percent} of Dean's plane-channel correlation in every case with a saved flow field.\\
+Grid & From \num{78111} to \num{146916} cells, wall temperature moves \SI{0.03}{\kelvin} and pressure drop \SI{0.33}{\percent}. The fine-grid GCI is \SI{0.05}{\percent} and \SI{0.42}{\percent}.\\
+Velocity & Raising speed from 10 to \SI{15}{\metre\per\second} cools the wall by 20 to \SI{21}{\kelvin} with water, for twice the pressure drop and three times the pumping power.\\
+Passage height & Halving the height at \SI{15}{\metre\per\second} cools the water-side wall by only \SI{3}{\kelvin}, but uses half the coolant for \SI{18}{\percent} more pumping power.\\
+Coolant & Kerosene runs 241 to \SI{261}{\kelvin} hotter than water at \SI{15}{\metre\per\second}, almost all of it across the near-wall film.\\
+Ribs & Ribs cut the wall-to-coolant temperature difference by about \SI{35}{\percent} and raise the film coefficient by about \SI{60}{\percent}. Square and pentagonal ribs perform equally well ($\eta\approx1.18$). The triangular rib is worst ($\eta=1.08$).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{idea}[How far these results can be trusted]
+The solver settings, grid and energy balance are verified, and the smooth-channel results are validated against independent correlations. There is no experimental wall-temperature measurement. The model is two-dimensional, single-phase and uses constant properties, which matters most for kerosene at wall temperatures above \SI{600}{\kelvin}. The rib cases have not been grid-refined. \Cref{sec:limits} sets out what each limitation affects.
+\end{idea}
+\tableofcontents
+\cleardoublepage\pagenumbering{arabic}

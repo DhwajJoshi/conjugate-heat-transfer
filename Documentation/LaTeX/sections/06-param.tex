@@ -1,0 +1,29 @@
+\chapter{What each design choice buys}\label{ch:param}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{parametric}
+\caption{Effect of passage height, velocity and coolant. In (c), each line runs from $H=2.0$ to \SI{1.0}{\milli\metre}, left to right.}\label{fig:param}\end{figure}
+\section{Velocity}
+\begin{table}[H]\centering\small\caption{Raising the inlet velocity from 10 to \SI{15}{\metre\per\second} at fixed geometry.}\label{tab:velocity}
+\begin{tabular}{@{}llccccc@{}}\toprule Cases & Coolant & $H$ (mm) & Change in $\Tw$ (K) & $\Nus$ ratio & $\Delta p$ ratio & $P'_h$ ratio\\\midrule
+5 to 6 & Water & 1.5 & $-20.93$ & 1.413 & 2.017 & 3.025\\8 to 9 & Water & 1.0 & $-20.29$ & 1.412 & 2.009 & 3.013\\\addlinespace
+\textcolor{muted}{3 to 4$^{*}$} & \textcolor{muted}{Kerosene} & \textcolor{muted}{2.0} & \textcolor{muted}{$-131.28$} & \textcolor{muted}{1.418} & \textcolor{muted}{1.978} & \textcolor{muted}{2.966}\\
+\textcolor{muted}{1 to 2$^{\dagger}$} & \textcolor{muted}{Water} & \textcolor{muted}{2.0} & \textcolor{muted}{$-27.51$} & \textcolor{muted}{1.535} & \textcolor{muted}{2.135} & \textcolor{muted}{3.202}\\\bottomrule
+\end{tabular}\\[3pt]{\footnotesize $^{\dagger}$\,The two cases use different meshes, so part of the change is numerical.\\$^{*}$\,Case 3 is not a valid operating point (\cref{sec:case3}).}\end{table}
+A \SI{50}{\percent} increase in speed raises the film coefficient by \SI{41}{\percent} in both valid pairs, so $\Nus\propto U^{0.86}$. Pressure drop doubles and pumping power triples. The kerosene pair shows the same scaling, but its temperature change has no design meaning because Case 3 is not physical.
+\begin{idea}[Why there is no 1 m/s case]
+An initial water run at \SI{1}{\metre\per\second} was dropped. At $H=\SI{2}{\milli\metre}$ its Reynolds number is about 3980, which is transitional and outside the range where the turbulence model and correlations are reliable. A hand calculation also puts the wall above \SI{900}{\kelvin}. Water boils at \SI{549}{\kelvin} at this pressure, so a single-phase model would be meaningless.
+\end{idea}
+
+\section{Passage height}
+\begin{table}[H]\centering\small\caption{Narrowing the passage at fixed velocity. The reference is the \SI{2}{\milli\metre} passage with the same coolant and speed.}\label{tab:height}
+\begin{tabular}{@{}llccccccc@{}}\toprule Cases & Coolant & $U$ (m/s) & $H$ (mm) & Change in $\Tw$ (K) & $\hbarx/\hbarx_0$ & $\Delta p$ ratio & $P'_h$ ratio & $\eta$\\\midrule\tabinput{tables/height}\bottomrule\end{tabular}\\[3pt]{\footnotesize $^{\dagger}$\,Reference Case 1 uses a different mesh. These rows overstate the benefit of the narrow passage.}\end{table}
+At \SI{15}{\metre\per\second}, halving the height raises the film coefficient by about \SI{10}{\percent}, yet the water-side wall cools by only \SI{3}{\kelvin}. Two effects oppose each other. The smaller hydraulic diameter strengthens the film, but half the flow carries the same heat, so the coolant becomes warmer.
+
+The pumping cost is smaller than the pressure drop suggests. The pressure drop rises about 2.4 times while the flow rate halves, so power rises by only 18 to \SI{21}{\percent}. On the basis of \cref{eq:eta}, the narrow passage is about \SI{5}{\percent} better for water and \SI{3}{\percent} better for kerosene. Its main attraction is that it needs half the coolant flow. Its main cost is a pressure drop that the feed system must supply.
+
+\section{Coolant}
+\begin{table}[H]\centering\small\caption{Kerosene compared with water at the same geometry and speed.}\label{tab:coolant}
+\begin{tabular}{@{}lcccc@{}}\toprule Cases & $H$ (mm) & $U$ (m/s) & Difference in $\Tw$ (K) & Difference in $\Tout$ (K)\\\midrule 2 and 4 & 2.0 & 15 & 261.2 & 5.6\\6 and 7 & 1.5 & 15 & 252.7 & 7.5\\9 and 10 & 1.0 & 15 & 240.7 & 11.2\\\bottomrule\end{tabular}\end{table}
+The outlet temperatures are similar, so the extra wall temperature is almost entirely film resistance. Kerosene conducts heat a quarter as well as water and is more than twice as viscous.
+\begin{tip}[Are these wall temperatures physical?]
+At \SI{6}{\mega\pascal} water boils at about \SI{549}{\kelvin}. The hottest mean wall temperature with water is \SI{395}{\kelvin}, so the single-phase assumption is safe. Kerosene is above its critical pressure and does not boil, but above \SI{600}{\kelvin} its properties change strongly and it can begin to decompose. The kerosene results are therefore comparisons between designs, not predictions of an engine's wall temperature. Case 3 is excluded altogether, for the reasons in \cref{sec:case3}.
+\end{tip}

@@ -1,0 +1,61 @@
+\begin{thebibliography}{99}\addcontentsline{toc}{chapter}{References}\small
+\bibitem{db} F.~W. Dittus and L.~M.~K. Boelter, ``Heat transfer in automobile radiators of the tubular type,'' \emph{Univ. California Publ. Eng.}, vol.~2, pp.~443--461, 1930.
+\bibitem{menter} F.~R. Menter, ``Two-equation eddy-viscosity turbulence models for engineering applications,'' \emph{AIAA J.}, vol.~32, no.~8, pp.~1598--1605, 1994.
+\bibitem{gnielinski} V. Gnielinski, ``New equations for heat and mass transfer in turbulent pipe and channel flow,'' \emph{Int. Chem. Eng.}, vol.~16, pp.~359--368, 1976.
+\bibitem{petukhov} B.~S. Petukhov, ``Heat transfer and friction in turbulent pipe flow with variable physical properties,'' \emph{Adv. Heat Transfer}, vol.~6, pp.~503--564, 1970.
+\bibitem{dean} R.~B. Dean, ``Reynolds number dependence of skin friction and other bulk flow variables in two-dimensional rectangular duct flow,'' \emph{J. Fluids Eng.}, vol.~100, pp.~215--223, 1978.
+\bibitem{webb} R.~L. Webb and E.~R.~G. Eckert, ``Application of rough surfaces to heat exchanger design,'' \emph{Int. J. Heat Mass Transfer}, vol.~15, no.~9, pp.~1647--1658, 1972.
+\bibitem{roache} P.~J. Roache, ``Perspective: a method for uniform reporting of grid refinement studies,'' \emph{J. Fluids Eng.}, vol.~116, pp.~405--413, 1994.
+\bibitem{celik} I.~B. Celik, U. Ghia, P.~J. Roache, C.~J. Freitas, H. Coleman and P.~E. Raad, ``Procedure for estimation and reporting of uncertainty due to discretization in CFD applications,'' \emph{J. Fluids Eng.}, vol.~130, 078001, 2008.
+\bibitem{incropera} F.~P. Incropera, D.~P. DeWitt, T.~L. Bergman and A.~S. Lavine, \emph{Fundamentals of Heat and Mass Transfer}, 7th ed. Hoboken, NJ: Wiley, 2011.
+\end{thebibliography}
+\appendix
+\chapter{Nomenclature}
+\begin{longtable}{@{}>{$}l<{$}p{92mm}l@{}}\toprule \textnormal{Symbol} & Meaning & Unit\\\midrule\endhead
+c_p & Specific heat & \si{\joule\per\kilogram\per\kelvin}\\C_f & Skin-friction coefficient & --\\D_h & Hydraulic diameter, $2H$ & \si{\metre}\\e,\ p & Rib height and pitch (in rib quantities) & \si{\metre}\\E_h,\ E_f & Film enhancement and friction penalty of ribs & --\\f & Darcy friction factor & --\\H & Passage height & \si{\metre}\\\hbarx & Mean film coefficient & \si{\watt\per\square\metre\per\kelvin}\\k & Turbulent kinetic energy & \si{\square\metre\per\square\second}\\k_f,\ k_s & Thermal conductivity of coolant and copper & \si{\watt\per\metre\per\kelvin}\\L,\ t_w & Passage length and copper thickness & \si{\metre}\\\Nus,\ \Pra,\ \Rey & Nusselt, Prandtl and Reynolds numbers, based on $D_h$ & --\\P'_h & Hydraulic power per metre of width & \si{\watt\per\metre}\\\qw & Heat flux at the heated face & \si{\watt\per\square\metre}\\\Tb,\ T_b & Mean and local bulk temperature & \si{\kelvin}\\\Tw & Mean temperature of the heated face & \si{\kelvin}\\U & Bulk inlet velocity & \si{\metre\per\second}\\u_\tau & Friction velocity & \si{\metre\per\second}\\y^+,\ u^+ & Wall distance and velocity in wall units & --\\\Delta p & Inlet static pressure minus outlet static pressure & \si{\pascal}\\\eta & Performance factor at equal pumping power & --\\\mu,\ \mu_t & Molecular and turbulent viscosity & \si{\pascal\second}\\\rho & Density & \si{\kilogram\per\cubic\metre}\\\omega & Specific dissipation rate & \si{\per\second}\\\bottomrule
+\end{longtable}
+\chapter{Checklist and troubleshooting}\label{app:trouble}
+\section*{Before calculating}
+\begin{itemize}[label=$\square$]
+\item Dimensions match the case and the two bodies share topology.
+\item Inflation is present on both sides of the interface and on the top wall.
+\item The fluid in \ui{Cell Zone Conditions} matches the case.
+\item The interface is \ui{Coupled} and the heat flux is on \texttt{bottom\_wall}.
+\item Each monitor points to the intended surface and quantity.
+\end{itemize}
+\section*{After calculating}
+\begin{itemize}[label=$\square$]
+\item Residuals and monitors are both flat.
+\item Outlet temperature agrees with \cref{eq:balance}.
+\item Mean $y^+$ is below 1 on \emph{both} walls.
+\item Heat crossing the interface equals heat supplied.
+\item The Nusselt number is within about \SI{10}{\percent} of Gnielinski.
+\item The case and data files are saved under a new name before the next run is started.
+\end{itemize}
+\section*{Common problems}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{43mm}>{\raggedright\arraybackslash}p{47mm}>{\raggedright\arraybackslash}p{58mm}@{}}\toprule \textbf{Symptom} & \textbf{Likely cause} & \textbf{Fix}\\\midrule\endhead
+Outlet temperature disagrees with the energy balance & Wrong fluid, speed or height & Check the fluid zone and inlet. Creating a material does not assign it.\\
+Energy equation diverges early & Steep initial gradient at \SI{3}{\mega\watt\per\square\metre} & Start with first-order energy or an energy relaxation factor near 0.8 for about 50 iterations, then switch back.\\
+Temperature jump at the interface & Interface not coupled or mesh not shared & Apply \ui{Share Topology}, remesh and set \ui{Coupled}.\\
+Pressure drop several per cent low & Unheated wall not resolved & Add inflation to the top wall and check its $y^+$.\\
+Triangles in the corners of the mesh & Face meshing combined with inflation & Remove face meshing and use \ui{MultiZone Quad/Pri} with inflation.\\
+A ``wall'' average close to the coolant temperature & Monitor attached to another surface & Check the surface list, then report the minimum and maximum with the mean.\\
+\bottomrule
+\end{longtable}}
+\chapter{Validation code}\label{app:code}
+The script reproduces \cref{tab:energy,tab:nusselt} from the Fluent monitor values. It needs only the Python standard library.
+\lstinputlisting{code/validation_code.py}
+\section*{Output}
+\lstinputlisting[language={},basicstyle=\ttfamily\scriptsize]{tables/output.txt}
+\chapter{Data sources}\label{app:data}
+The Fluent simulation reports are the record for every headline result: $\Tw$, $\Tout$, $\Delta p$, residuals and cell counts. Quantities that the reports do not list ($y^+$, local Nusselt number, velocity profiles, developed pressure gradients, interface heat flow and contour plots) were extracted from saved \texttt{.cas.h5} and \texttt{.dat.h5} files. A saved file was used for a case only when its monitors reproduce the reported values.
+\begin{table}[H]\centering\small\caption{Evidence available for each case.}\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{34mm}L@{}}\toprule Case & Evidence\\\midrule
+2, 4, 5, 7, 8, 10 & Report, and a saved solution that reproduces it to the reported precision.\\
+1 & Report at iteration 1000. The saved solution stops at iteration 410 and gives $\Tw$ within \SI{0.03}{\kelvin}. It is used only for $y^+$.\\
+3, 6, 9 & Report only. All three pass the energy balance and follow the same correlation trend as the other cases.\\
+Coarse and fine meshes & Report, and a saved solution that reproduces it.\\
+Medium mesh & Saved solution only. It closes the energy balance and falls between the coarse and fine results.\\
+Square, pentagonal & Report, and a saved solution that reproduces it.\\
+Triangular & Report, and a saved solution with the same pressure gradient. The report's wall monitor points to another surface, so $\Tw$ is averaged from the saved solution. It agrees with the wall-temperature plot in the report (510 to \SI{511}{\kelvin}).\\\bottomrule
+\end{tabularx}\end{table}

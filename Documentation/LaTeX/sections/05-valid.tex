@@ -1,0 +1,48 @@
+\chapter{Does it agree with independent evidence?}\label{ch:valid}
+Validation asks whether the model represents reality. No measurement of this exact channel is available, so the results are compared with correlations fitted to experiments.
+
+\section{Results of the ten cases}
+\begin{table}[H]\centering\small\caption{Smooth-channel results. $\Tw$ is the mean temperature of the heated face. Case 1 uses the \num{28500}-cell mesh.}\label{tab:matrix}
+\begin{tabular}{@{}clccccccc@{}}\toprule Case & Coolant & $H$ (mm) & $U$ (m/s) & $\Rey$ & $\Tw$ (K) & $\Tout$ (K) & $\Delta p$ (kPa) & $P'_h$ (kW/m)\\\midrule\tabinput{tables/matrix}\bottomrule\end{tabular}\\[3pt]{\footnotesize $^{*}$\,Numerically converged, but not a physically valid operating point (\cref{sec:case3}).}\end{table}
+
+\section{Why Case 3 is not a valid design point}\label{sec:case3}
+Case 3 (kerosene at \SI{10}{\metre\per\second}) is kept in the matrix because it completes the velocity comparison and marks where the model stops being usable. As a calculation it is sound: all residuals converge, the energy balance closes and the Nusselt number is within \SI{3}{\percent} of Gnielinski. As a description of a real cooled wall it fails:
+\begin{itemize}
+\item \textbf{The fuel is too hot at the wall.} The heated face averages \SI{760}{\kelvin}, so the wetted surface averages about \SI{744}{\kelvin}. That is above kerosene's critical temperature, roughly \SI{680}{\kelvin}. Density, viscosity and conductivity change sharply there, but the model holds them at their \SI{300}{\kelvin} values.
+\item \textbf{The fuel would begin to break down.} At this temperature kerosene can decompose and leave deposits, which insulate the wall and make it hotter still. The model includes neither effect.
+\end{itemize}
+In Cases 4, 7 and 10 the wetted surface averages 589 to \SI{613}{\kelvin}, below the critical temperature. They still carry the constant-property limitation, so they are used for comparison only. Case 3 is not used to support any conclusion in this report.
+
+
+\section{Heat transfer}
+\begin{tip}[Worked example: Case 2, water, 2 mm passage, 15 m/s]
+\vspace{-1.4\baselineskip}\begin{align*}
+D_h&=2H=\SI{4.0}{\milli\metre},\quad \Rey=\frac{998.2\times15\times0.004}{1.003\times10^{-3}}=\num{59713},\quad \Pra=6.99\\
+\Tout&=300+\frac{3\times10^6\times0.150}{998.2\times15\times0.002\times4182}=\SI{303.593}{\kelvin}\quad(\text{Fluent: }303.593)\\
+f&=(0.79\ln59713-1.64)^{-2}=0.0201,\qquad \Nus_{G}=383.7\\
+\hbarx&=383.7\times0.6/0.004=\SI{57.6}{\kilo\watt\per\square\metre\per\kelvin},\qquad \Delta T_{\text{film}}=\SI{52.1}{\kelvin}\\
+\Tw&=301.80+15.48+52.13=\SI{369.4}{\kelvin}\quad(\text{Fluent: }367.1)
+\end{align*}
+The wall temperatures differ by \SI{2.3}{\kelvin}. The simulated film drop is \SI{49.8}{\kelvin}, so by \cref{eq:nusim} $\Nus_{\text{sim}}=401.7$, which is \SI{4.7}{\percent} above the correlation.
+\end{tip}
+\Cref{tab:nusselt} repeats this for every case with both correlations.
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4.6pt}\caption{Simulated Nusselt number against two correlations. $\Delta$ is simulation minus correlation.}\label{tab:nusselt}
+\begin{tabular}{@{}clcccccccc@{}}\toprule &&&&\multicolumn{2}{c}{Dittus--Boelter}&\multicolumn{2}{c}{Gnielinski}&\multicolumn{2}{c}{$\Delta\Tw$ (K)}\\\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Case & Coolant & Film (K) & $\Nus_{\text{sim}}$ & $\Nus$ & $\Delta$ (\%) & $\Nus$ & $\Delta$ (\%) & D--B & Gn.\\\midrule\tabinput{tables/nusselt}\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.84\linewidth]{validation}
+\caption{(a) Simulated against predicted Nusselt number. (b) Friction factor in the developed region, $x=100$ to \SI{140}{\milli\metre}.}\label{fig:validation}\end{figure}
+The choice of correlation changes the conclusion:
+\begin{itemize}
+\item Against \textbf{Gnielinski}, all ten cases lie between $-3$ and \SI{+7}{\percent}, for both fluids and across the whole Reynolds-number range.
+\item Against \textbf{Dittus--Boelter}, kerosene agrees within \SI{3}{\percent} but water appears 9 to \SI{21}{\percent} too high. For water at these conditions Dittus--Boelter itself lies 7 to \SI{14}{\percent} below Gnielinski, so most of that gap belongs to the correlation. Case 10 lies just below its stated range.
+\end{itemize}
+Case 1 is the only case below Gnielinski, which fits its coarser mesh. For the others, a few per cent on the high side is reasonable. The passage has a short thermal entrance, visible in \cref{fig:yplus}(b), and the correlations were fitted to round tubes heated all around rather than to a slot heated on one side.
+
+\section{Friction}
+Pressure drop is an independent test, because it depends on the velocity field and not on the temperature field. The gradient is taken between 100 and \SI{140}{\milli\metre}, away from the entrance, and converted to a Darcy friction factor $f=2D_h|dp/dx|/(\rho U^2)$. The reference is Dean's correlation for plane channels \cite{dean}, $C_f=0.073\,\Rey_H^{-1/4}$ with $f=4C_f$ and $\Rey_H=\Rey/2$.
+\begin{table}[H]\centering\small\caption{Developed-region friction and heat transfer for the cases with a saved flow field.}\label{tab:friction}
+\begin{tabular}{@{}clcccccc@{}}\toprule Case & Coolant & $\Rey$ & $|dp/dx|$ (MPa/m) & $f$ & $f_{\text{Dean}}$ & $\Delta$ (\%) & $\Nus_\infty$\\\midrule\tabinput{tables/friction}\bottomrule\end{tabular}\end{table}
+Agreement is within about \SI{5}{\percent}. The round-tube Petukhov formula is 5 to \SI{13}{\percent} lower, as expected, because a plane channel has more friction than a tube at the same hydraulic-diameter Reynolds number.
+\begin{idea}[What the validation supports]
+Heat transfer and friction agree with separate correlations within 7 and \SI{5}{\percent}, and the velocity profile follows the law of the wall. This supports using the model to compare smooth channels. It does not validate the separated flow behind ribs, or real kerosene with temperature-dependent properties.
+\end{idea}

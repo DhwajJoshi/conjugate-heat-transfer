@@ -1,0 +1,4 @@
+rib,cells,T_wall_K,dpdx_Pa_m,film_enhancement,friction_ratio,performance_factor
+square,24104,507.2376,1569192,1.60,2.49,1.18
+triangular,14472,510.2586,1944784,1.57,3.08,1.08
+pentagonal,36064,503.2266,1693600,1.63,2.68,1.17

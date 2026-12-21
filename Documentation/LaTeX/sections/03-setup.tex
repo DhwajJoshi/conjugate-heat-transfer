@@ -1,0 +1,45 @@
+\chapter{Building the model}\label{ch:setup}
+\section{Geometry and mesh}
+\begin{enumerate}
+\item In Workbench, create a \ui{Fluid Flow (Fluent)} system and open the geometry in millimetres.
+\item Draw a $150\times\SI{2}{\milli\metre}$ rectangle for the copper, with its top edge on $y=0$. Draw a $150\times H$ rectangle directly above it for the coolant.
+\item Convert both sketches to surfaces, select both and apply \ui{Share Topology}. They should now form one part with two bodies.
+\item In Meshing, apply \ui{MultiZone Quad/Pri} to both bodies with free meshing not allowed. Set the number of divisions on the long edges.
+\item Add \ui{Inflation} on both sides of the interface \emph{and} on the top wall, with a growth rate of 1.2. The first-layer heights used are in \cref{tab:mesh}.
+\item Name the edges \texttt{inlet}, \texttt{outlet}, \texttt{bottom\_wall}, \texttt{top\_wall} and \texttt{interface\_wall}.
+\end{enumerate}
+\begin{figure}[H]\centering\includegraphics[width=.97\linewidth]{mesh}
+\caption{The \num{78111}-cell mesh for the \SI{2}{\milli\metre} passage, drawn from the solved case. Blue is coolant and orange is copper. Both sides share nodes at the interface.}\label{fig:mesh}\end{figure}
+\begin{table}[H]\centering\small\caption{Meshes for Cases 2 to 10. Case 1 uses \num{28500} cells. Mean $y^+$ is for the water case listed, which has the highest value of the saved solutions on that mesh.}\label{tab:mesh}
+\begin{tabular}{@{}cccccc@{}}\toprule $H$ (mm) & Cells & First layer (\si{\micro\metre}) & Min.\ orthogonal quality & Mean $y^+$ & Case\\\midrule
+2.0 & \num{78111} & 1.9 & 1.000 & 0.72 & 2\\1.5 & \num{79588} & 1.4 & 1.000 & 0.39 & 5\\1.0 & \num{81370} & 0.9 & 1.000 & 0.28 & 8\\\bottomrule
+\end{tabular}\end{table}
+\begin{tip}[Do not forget the unheated wall]
+The \num{28500}-cell mesh of Case 1 has inflation at the interface but not on the top wall, where $y^+$ averages 56. It looks reasonable, yet compared with the fine mesh of \cref{sec:grid} its wall is \SI{6}{\kelvin} hotter and its pressure drop \SI{6}{\percent} lower. All later meshes resolve both walls. For this reason, conclusions in \cref{ch:param} rest on pairs of cases that share a mesh.
+\end{tip}
+
+\section{Materials}
+\begin{table}[H]\centering\small\caption{Constant material properties entered in Fluent.}\label{tab:props}
+\begin{tabular}{@{}lccccc@{}}\toprule Material & $\rho$ (\si{\kilogram\per\cubic\metre}) & $c_p$ (\si{\joule\per\kilogram\per\kelvin}) & $k$ (\si{\watt\per\metre\per\kelvin}) & $\mu$ (\si{\pascal\second}) & $\Pra$\\\midrule
+Copper & 8978 & 381 & 387.6 & -- & --\\Water & 998.2 & 4182 & 0.600 & \num{1.003e-3} & 6.99\\Kerosene & 780 & 2090 & 0.149 & \num{2.40e-3} & 33.7\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Fluent settings}
+\begin{table}[H]\centering\small\caption{Settings for the smooth-channel cases.}\label{tab:settings}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{34mm}L@{}}\toprule
+Solver & 2-D planar, steady, pressure-based, double precision\\
+Models & Energy on, SST $k$--$\omega$ with default constants\\
+Operating pressure & \SI{6}{\mega\pascal}, with \SI{0}{\pascal} gauge at the outlet\\
+Inlet & 10 or \SI{15}{\metre\per\second}, \SI{300}{\kelvin}, turbulence intensity \SI{5}{\percent}, viscosity ratio 10\\
+Bottom wall & Heat flux \SI{3e6}{\watt\per\square\metre}\\
+Interface & \ui{Coupled}, no slip\\
+Top wall & Adiabatic, no slip\\
+Coupling & SIMPLEC with zero skewness correction\\
+Discretisation & Second order for pressure, second-order upwind for all other equations\\
+Residual target & \num{1e-6} for every equation\\
+Monitors & Area-weighted $T$ on \texttt{bottom\_wall}, mass-weighted $T$ on \texttt{outlet}, mass-weighted $p$ on \texttt{inlet}\\\bottomrule
+\end{tabularx}\end{table}
+\begin{tip}[Before every run]
+Open \ui{Cell Zone Conditions} and confirm the fluid. Creating a material does not assign it. An early water case was run with kerosene still assigned. Its residuals converged, but its outlet temperature was \SI{576}{\kelvin}, while \cref{eq:balance} gives \SI{408}{\kelvin} for water. The energy balance caught the mistake at once.
+\end{tip}
+Other problems met or anticipated, with their fixes, are collected in \cref{app:trouble}.

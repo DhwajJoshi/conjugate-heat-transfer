@@ -1,0 +1,24 @@
+\chapter{Conclusions}\label{ch:concl}
+\begin{enumerate}
+\item \textbf{The smooth-channel model is sound.} Energy closes to \SI{0.1}{\milli\kelvin}, the fine-grid GCI is \SI{0.05}{\percent} for wall temperature and \SI{0.42}{\percent} for pressure drop, and the film is resolved to $y^+<1$ beyond the first \SI{0.5}{\milli\metre}.
+\item \textbf{It agrees with independent evidence.} Nusselt numbers lie within \SI{7}{\percent} of Gnielinski and developed friction within about \SI{5}{\percent} of Dean. The larger gap to Dittus--Boelter for water comes mainly from that correlation.
+\item \textbf{Velocity is effective but expensive.} Going from 10 to \SI{15}{\metre\per\second} cools a water-side wall by 20 to \SI{21}{\kelvin} for three times the pumping power.
+\item \textbf{A narrow passage mainly saves coolant.} It cools the wall little at fixed speed, but it halves the flow and is slightly better at equal pumping power. Its cost is a higher pressure drop.
+\item \textbf{Kerosene is limited by its film.} It runs 241 to \SI{261}{\kelvin} hotter than water at \SI{15}{\metre\per\second}, even though the outlet temperatures are nearly equal.
+\item \textbf{Ribs are worthwhile, and shape matters less than having them.} Square and pentagonal ribs give $\eta\approx1.18$. The triangular rib gives 1.08. For ease of manufacture, the square rib is the sensible first choice.
+\end{enumerate}
+
+\section{Limitations}\label{sec:limits}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{39mm}L@{}}\toprule Limitation & Effect\\\midrule
+Case 3 & Not a valid operating point (\cref{sec:case3}).\\
+Constant properties & Small for water. Large for kerosene, whose wall temperatures should be read as comparisons.\\
+Two dimensions & Side walls, corner flow and the fin effect of real channels are absent.\\
+No experiment & Correlations have their own scatter, roughly \SI{10}{\percent} or more.\\
+Rib meshes not refined & Rib rankings within a few per cent are not established.\\
+One turbulence model & Affects the ribs most, through the length of the separation bubble.\\
+Grid study at one point & The error band is assumed similar for Cases 2 to 10.\\
+Case 1 mesh & Comparisons with Case 1 carry about \SI{6}{\kelvin} of grid error.\\
+Saved data & Field data were not available for Cases 3, 6 and 9. Their $y^+$ and friction factors could not be extracted (\cref{app:data}).\\\bottomrule\end{tabularx}\end{table}
+
+\section{Next steps}
+In order of value: (1) refine the rib meshes and repeat one shape with a second turbulence model, (2) introduce temperature-dependent kerosene properties, (3) rerun Case 1 on the \num{78111}-cell mesh, and (4) extend the best rib to three dimensions with side walls.
